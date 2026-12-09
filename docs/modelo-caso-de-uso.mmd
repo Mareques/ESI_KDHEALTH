@@ -1,0 +1,41 @@
+usecase-beta
+    direction LR
+
+    actor Cliente("Cliente")
+    actor Administrador("Administrador")
+
+    systemBoundary loja["Loja online"]
+        UC01("UC01 — Criar conta")
+        UC02("UC02 — Pesquisar produtos")
+        UC03("UC03 — Finalizar encomenda")
+        UC04("UC04 — Gerir encomendas")
+        UC06("UC06 — Gerir produtos")
+        UC07("UC07 — Iniciar sessão")
+        UC08("UC08 — Navegar por categorias")
+        UC09("UC09 — Ver detalhe do produto")
+        UC10("UC10 — Gerir carrinho")
+        UC11("UC11 — Guardar morada de entrega")
+        UC12("UC12 — Acompanhar encomendas")
+    end
+
+    Cliente -- UC01
+    Cliente -- UC02
+    Cliente -- UC03
+    Cliente -- UC07
+    Cliente -- UC08
+    Cliente -- UC09
+    Cliente -- UC10
+    Cliente -- UC11
+    Cliente -- UC12
+
+    Administrador -- UC04
+    Administrador -- UC06
+    Administrador -- UC07
+
+    UC03 ..> : include UC07
+    UC11 ..> : include UC07
+    UC12 ..> : include UC07
+    UC04 ..> : include UC07
+    UC06 ..> : include UC07
+
+    UC11 ..> : extend UC03
